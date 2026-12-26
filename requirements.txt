@@ -5,10 +5,20 @@
 #
 # Runtime dependencies only. Test/documentation tooling lives in
 # requirements-dev.txt, which is not installed into the production image.
+#
+# Floors are the current PyPI maximum inside each cap (2026-12-26). The caps
+# are unchanged; the CI matrix installs the newest allowed version on every
+# run, so a raised floor documents what is already being tested, and the last
+# green `devel` run (CI run 47057724713, 2026-12-03, sha 78e63258, all three
+# legs) installed django 6.1.4, django-allauth 65.23.0, djangorestframework
+# 3.18.3, psycopg 3.3.9, social-auth-app-django 8.2.0, social-auth-core 7.3.0.
+# New since that run: allauth 65.23.3, psycopg 3.3.11, social-auth-app-django
+# 8.3.0, social-auth-core 7.4.0, fido2 2.3.0, dj-database-url 3.2.0 - this PR's
+# CI run is their proof on 3.13/3.14/3.15. A new MAJOR needs a vetted upgrade.
 
-dj-database-url>=3.1.2,<4
-django>=6.1.3,<6.2
-django-allauth>=65.21.1,<66
+dj-database-url>=3.2.0,<4
+django>=6.1.4,<6.2
+django-allauth>=65.23.3,<66
 django-bootstrap5>=26.4,<27
 django-countries>=9.1,<10
 django-debug-toolbar>=8.0,<9
@@ -17,14 +27,14 @@ django-htmlmin>=0.11,<0.12
 django-mfa>=4.6.1,<5
 django-simple-history>=3.13,<4
 django-taggit>=7.0.0,<8
-djangorestframework>=3.18,<4
+djangorestframework>=3.18.3,<4
 drf-spectacular>=0.30,<0.31
-fido2>=2.2.1,<3
+fido2>=2.3.0,<3
 gunicorn>=26.2,<27
-psycopg[binary]>=3.3.8,<4
+psycopg[binary]>=3.3.11,<4
 pyLibravatar>=2.0.2,<3
 python-decouple>=3.8,<4
 python3-openid>=3.2,<4
-social-auth-app-django>=8.1,<9
-social-auth-core>=7.2,<8
+social-auth-app-django>=8.3.0,<9
+social-auth-core>=7.4.0,<8
 whitenoise>=6.12,<7
