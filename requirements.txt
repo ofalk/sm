@@ -12,13 +12,16 @@
 # green `devel` run (CI run 47057724713, 2026-12-03, sha 78e63258, all three
 # legs) installed django 6.1.4, django-allauth 65.23.0, djangorestframework
 # 3.18.3, psycopg 3.3.9, social-auth-app-django 8.2.0, social-auth-core 7.3.0.
-# New since that run: allauth 65.23.3, psycopg 3.3.11, social-auth-app-django
+# New since that run: allauth 65.23.4, psycopg 3.3.11, social-auth-app-django
 # 8.3.0, social-auth-core 7.4.0, fido2 2.3.0, dj-database-url 3.2.0 - this PR's
 # CI run is their proof on 3.13/3.14/3.15. A new MAJOR needs a vetted upgrade.
+# Raised again 2027-01-01: django-allauth 65.23.4 and coverage 7.18.1 were
+# published 2026-12-27, after the 26.12. measurement. Both are inside the
+# unchanged caps; the CI run of this push is their proof on 3.13/3.14/3.15.
 
 dj-database-url>=3.2.0,<4
 django>=6.1.4,<6.2
-django-allauth>=65.23.3,<66
+django-allauth>=65.23.4,<66
 django-bootstrap5>=26.4,<27
 django-countries>=9.1,<10
 django-debug-toolbar>=8.0,<9
